@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>EL CRIMEN CASI PERFECTO — Guía de instalación</title>
+	<meta name="description" content="Cómo instalar y jugar RAGame: un detective en primera persona con NPCs conversacionales. Guía para Linux y Windows.">
+	<meta property="og:title" content="EL CRIMEN CASI PERFECTO — Guía de instalación">
+	<meta property="og:description" content="Cómo instalar y jugar RAGame. Linux y Windows. Sin Python ni Godot.">
+	<meta property="og:type" content="website">
+	<style>
+		:root {
+			--bg: #0a0a0c;
+			--bg-raised: #121216;
+			--bg-code: #08080a;
+			--fg: #d8d4c8;
+			--fg-dim: #8a867b;
+			--fg-faint: #5a584f;
+			--accent: #d9c07a;
+			--accent-dim: #a8914f;
+			--danger: #c05050;
+			--ok: #7fae6b;
+			--border: #26262c;
+			--border-bright: #3a3a42;
+			--mono: "VCR OSD Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono", "Courier New", monospace;
+			--max: 880px;
+		}
+
+		* { box-sizing: border-box; }
+
+		html { scroll-behavior: smooth; }
+
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--fg);
+			font-family: var(--mono);
+			font-size: 16px;
+			line-height: 1.65;
+			letter-spacing: 0.02em;
+			position: relative;
+			min-height: 100vh;
+		}
+
+		/* Scanlines + vignette */
+		body::before {
+			content: "";
+			position: fixed;
+			inset: 0;
+			pointer-events: none;
+			z-index: 9998;
+			background: repeating-linear-gradient(
+				to bottom,
+				rgba(0, 0, 0, 0) 0px,
+				rgba(0, 0, 0, 0) 2px,
+				rgba(0, 0, 0, 0.18) 3px,
+				rgba(0, 0, 0, 0) 4px
+			);
+			opacity: 0.5;
+		}
+		body::after {
+			content: "";
+			position: fixed;
+			inset: 0;
+			pointer-events: none;
+			z-index: 9999;
+			background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			body::before { opacity: 0.25; }
+		}
+
+		.wrap {
+			max-width: var(--max);
+			margin: 0 auto;
+			padding: 0 20px 96px;
+			position: relative;
+			z-index: 1;
+		}
+
+		/* Header */
+		header {
+			padding: 72px 0 40px;
+			text-align: center;
+			border-bottom: 1px solid var(--border);
+			margin-bottom: 48px;
+		}
+
+		.kicker {
+			font-size: 0.75rem;
+			letter-spacing: 0.35em;
+			text-transform: uppercase;
+			color: var(--accent-dim);
+			margin: 0 0 18px;
+		}
+
+		h1 {
+			font-size: clamp(1.6rem, 5.5vw, 3rem);
+			line-height: 1.15;
+			margin: 0 0 14px;
+			letter-spacing: 0.06em;
+			color: var(--fg);
+			text-shadow: 0 0 18px rgba(217, 192, 122, 0.18), 2px 0 0 rgba(192, 80, 80, 0.35), -2px 0 0 rgba(80, 150, 192, 0.3);
+		}
+
+		.subtitle {
+			color: var(--fg-dim);
+			margin: 0 auto;
+			max-width: 560px;
+			font-size: 0.95rem;
+		}
+
+		/* Sections */
+		section { margin: 48px 0; }
+
+		h2 {
+			font-size: 1.05rem;
+			letter-spacing: 0.18em;
+			text-transform: uppercase;
+			color: var(--accent);
+			margin: 0 0 20px;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+		h2::before {
+			content: "▍";
+			color: var(--accent-dim);
+		}
+		h2::after {
+			content: "";
+			flex: 1;
+			height: 1px;
+			background: linear-gradient(to right, var(--border-bright), transparent);
+		}
+
+		h3 {
+			font-size: 0.9rem;
+			letter-spacing: 0.08em;
+			color: var(--fg);
+			margin: 28px 0 10px;
+		}
+
+		p { margin: 0 0 14px; }
+
+		a {
+			color: var(--accent);
+			text-decoration: none;
+			border-bottom: 1px solid rgba(217, 192, 122, 0.3);
+			transition: color 0.15s, border-color 0.15s;
+		}
+		a:hover { color: #f0dfa8; border-color: var(--accent); }
+
+		code {
+			font-family: var(--mono);
+			background: var(--bg-code);
+			border: 1px solid var(--border);
+			border-radius: 3px;
+			padding: 1px 6px;
+			font-size: 0.86em;
+			color: var(--accent);
+			white-space: nowrap;
+		}
+
+		/* Downloads */
+		.downloads {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 14px;
+			margin: 28px 0 10px;
+		}
+		@media (max-width: 560px) {
+			.downloads { grid-template-columns: 1fr; }
+		}
+
+		.dl {
+			display: block;
+			padding: 20px 22px;
+			background: var(--bg-raised);
+			border: 1px solid var(--border-bright);
+			border-radius: 4px;
+			color: var(--fg);
+			border-bottom: 1px solid var(--border-bright);
+			transition: border-color 0.15s, transform 0.15s, background 0.15s;
+		}
+		.dl:hover {
+			border-color: var(--accent);
+			background: #17171c;
+			transform: translateY(-2px);
+			color: var(--fg);
+		}
+		.dl .os {
+			font-size: 1.05rem;
+			letter-spacing: 0.08em;
+			display: block;
+			margin-bottom: 4px;
+		}
+		.dl .file {
+			font-size: 0.75rem;
+			color: var(--fg-dim);
+			letter-spacing: 0.04em;
+		}
+		.dl .arrow { color: var(--accent); }
+
+		.all-releases {
+			text-align: center;
+			font-size: 0.82rem;
+			color: var(--fg-dim);
+			margin-top: 16px;
+		}
+
+		/* Cards */
+		.card {
+			background: var(--bg-raised);
+			border: 1px solid var(--border);
+			border-left: 2px solid var(--accent-dim);
+			border-radius: 4px;
+			padding: 20px 24px;
+			margin: 18px 0;
+		}
+		.card p:last-child { margin-bottom: 0; }
+
+		.note {
+			border-left-color: var(--danger);
+		}
+		.note strong { color: var(--danger); }
+
+		/* Requirements list */
+		.reqs {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			display: grid;
+			gap: 10px;
+		}
+		.reqs li {
+			position: relative;
+			padding-left: 26px;
+			color: var(--fg-dim);
+		}
+		.reqs li::before {
+			content: "›";
+			position: absolute;
+			left: 4px;
+			color: var(--accent);
+			font-weight: bold;
+		}
+		.reqs li strong { color: var(--fg); font-weight: normal; }
+
+		/* Steps */
+		ol.steps {
+			list-style: none;
+			counter-reset: step;
+			padding: 0;
+			margin: 0;
+		}
+		ol.steps > li {
+			counter-increment: step;
+			position: relative;
+			padding: 6px 0 6px 52px;
+			margin-bottom: 14px;
+			min-height: 32px;
+		}
+		ol.steps > li::before {
+			content: counter(step, decimal-leading-zero);
+			position: absolute;
+			left: 0;
+			top: 4px;
+			width: 36px;
+			text-align: center;
+			font-size: 0.85rem;
+			color: var(--accent);
+			border: 1px solid var(--border-bright);
+			border-radius: 3px;
+			background: var(--bg-code);
+			padding: 2px 0;
+		}
+		ol.steps > li strong { color: var(--fg); }
+
+		/* Code blocks */
+		.code {
+			position: relative;
+			background: var(--bg-code);
+			border: 1px solid var(--border);
+			border-radius: 4px;
+			margin: 12px 0;
+			overflow: hidden;
+		}
+		.code pre {
+			margin: 0;
+			padding: 16px 18px;
+			overflow-x: auto;
+			font-size: 0.85rem;
+			line-height: 1.6;
+			color: #c9c4b5;
+		}
+		.code pre .prompt { color: var(--accent-dim); user-select: none; }
+		.copy {
+			position: absolute;
+			top: 8px;
+			right: 8px;
+			background: var(--bg-raised);
+			border: 1px solid var(--border-bright);
+			color: var(--fg-dim);
+			font-family: var(--mono);
+			font-size: 0.68rem;
+			letter-spacing: 0.08em;
+			padding: 4px 10px;
+			border-radius: 3px;
+			cursor: pointer;
+			opacity: 0;
+			transition: opacity 0.15s, color 0.15s, border-color 0.15s;
+		}
+		.code:hover .copy { opacity: 1; }
+		.copy:hover { color: var(--accent); border-color: var(--accent); }
+		.copy.done { color: var(--ok); border-color: var(--ok); }
+
+		/* Table */
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin: 18px 0;
+			font-size: 0.85rem;
+		}
+		th, td {
+			text-align: left;
+			padding: 10px 12px;
+			border-bottom: 1px solid var(--border);
+			vertical-align: top;
+		}
+		th {
+			color: var(--accent);
+			font-weight: normal;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			font-size: 0.72rem;
+			border-bottom-color: var(--border-bright);
+		}
+		td:first-child { color: var(--fg); }
+		td { color: var(--fg-dim); }
+		tbody tr:hover { background: rgba(217, 192, 122, 0.03); }
+
+		/* Troubleshooting */
+		details {
+			border: 1px solid var(--border);
+			border-radius: 4px;
+			margin: 10px 0;
+			background: var(--bg-raised);
+		}
+		details[open] { border-color: var(--border-bright); }
+		summary {
+			cursor: pointer;
+			padding: 14px 18px;
+			color: var(--fg);
+			list-style: none;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+		summary::-webkit-details-marker { display: none; }
+		summary::before {
+			content: "+";
+			color: var(--accent);
+			font-size: 1.1rem;
+			width: 14px;
+			display: inline-block;
+		}
+		details[open] summary::before { content: "−"; }
+		details .body {
+			padding: 0 18px 16px 42px;
+			color: var(--fg-dim);
+		}
+		details .body p:last-child { margin-bottom: 0; }
+
+		/* Footer */
+		footer {
+			border-top: 1px solid var(--border);
+			margin-top: 72px;
+			padding-top: 28px;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			gap: 16px;
+			font-size: 0.78rem;
+			color: var(--fg-faint);
+		}
+		footer a { color: var(--fg-dim); border-bottom-color: transparent; }
+		footer a:hover { color: var(--accent); }
+		.footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+
+		.badge {
+			display: inline-block;
+			font-size: 0.66rem;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			padding: 2px 8px;
+			border: 1px solid var(--border-bright);
+			border-radius: 2px;
+			color: var(--fg-dim);
+			margin-left: 8px;
+			vertical-align: middle;
+		}
+	</style>
+</head>
+<body>
+	<div class="wrap">
+		<header>
+			<p class="kicker">RAGame · Guía de instalación</p>
+			<h1>EL CRIMEN CASI PERFECTO</h1>
+			<p class="subtitle">
+				Detective en primera persona con estética PSX. Recorré la escena, interrogá a los
+				sospechosos en texto libre y descubrí quién mató a Doña Stevens.
+			</p>
+		</header>
+
+		<section id="descargas">
+			<h2>Descargar</h2>
+			<p>
+				La versión completa incluye el juego y el backend. <strong>No necesitás instalar
+				Python ni Godot</strong>: el lanzador se encarga de todo la primera vez.
+			</p>
+			<div class="downloads">
+				<a class="dl" href="https://github.com/VCiamp4/raggame/releases/latest/download/raggame-linux.tar.gz">
+					<span class="os">Linux <span class="arrow">↓</span></span>
+					<span class="file">raggame-linux.tar.gz · x86_64</span>
+				</a>
+				<a class="dl" href="https://github.com/VCiamp4/raggame/releases/latest/download/raggame-windows.zip">
+					<span class="os">Windows <span class="arrow">↓</span></span>
+					<span class="file">raggame-windows.zip · x86_64</span>
+				</a>
+			</div>
+			<p class="all-releases">
+				<strong>Nota:</strong> si algún enlace falla, mirá todas las versiones en
+				<a href="https://github.com/VCiamp4/raggame/releases/latest">GitHub Releases</a>.
+			</p>
+		</section>
+
+		<section id="requisitos">
+			<h2>Antes de empezar</h2>
+			<ul class="reqs">
+				<li><strong>Sistema:</strong> Linux o Windows de 64 bits.</li>
+				<li><strong>Espacio en disco:</strong> reservá varios GB para los modelos del LLM.</li>
+				<li><strong>Internet:</strong> necesaria la primera vez para descargar los modelos.</li>
+				<li><strong>Ollama:</strong> el lanzador lo instala si falta (también podés bajarlo de
+					<a href="https://ollama.com/download">ollama.com/download</a>).</li>
+				<li><strong>Placa de video:</strong> se recomienda una GPU, pero también corre en CPU
+					(más lento).</li>
+			</ul>
+		</section>
+
+		<section id="instalacion">
+			<h2>Instalación</h2>
+
+			<h3>Linux</h3>
+			<ol class="steps">
+				<li>Descargá <code>raggame-linux.tar.gz</code> y descomprimilo en una carpeta.</li>
+				<li>Dale permiso de ejecución al lanzador.</li>
+				<li>Ejecutalo desde una terminal.</li>
+			</ol>
+			<div class="code">
+				<button class="copy" type="button">copiar</button>
+				<pre><span class="prompt">$</span> tar -xzf raggame-linux.tar.gz -C raggame
+<span class="prompt">$</span> cd raggame
+<span class="prompt">$</span> chmod +x raggame.sh
+<span class="prompt">$</span> ./raggame.sh</pre>
+			</div>
+
+			<h3>Windows</h3>
+			<ol class="steps">
+				<li>Descargá <code>raggame-windows.zip</code> y extraelo.</li>
+				<li>Hacé doble clic en <code>raggame.bat</code>.</li>
+				<li>Si Windows SmartScreen avisa, elegí “Más información → Ejecutar de todos modos”.</li>
+			</ol>
+
+			<div class="card note">
+				<p>
+					<strong>Ojo:</strong> no muevas <code>raggame.sh</code> / <code>raggame.bat</code>
+					fuera de la carpeta. El lanzador espera encontrar <code>backend/</code> y
+					<code>game/</code> al lado.
+				</p>
+			</div>
+		</section>
+
+		<section id="primera-vez">
+			<h2>La primera vez</h2>
+			<p>
+				Al abrir el juego, el lanzador te va a preguntar cómo querés ejecutar el modelo.
+				Elegí una opción:
+			</p>
+			<table>
+				<thead>
+					<tr>
+						<th>Opción</th>
+						<th>Qué usa</th>
+						<th>Ideal si…</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><code>1</code> API key (OpenAI)</td>
+						<td>Chat en la nube; embeddings locales con Ollama</td>
+						<td>Tenés una clave de OpenAI y querés respuestas rápidas sin GPU.</td>
+					</tr>
+					<tr>
+						<td><code>2</code> Local (Ollama)</td>
+						<td>Todo en tu máquina (<code>gemma4:e4b</code>)</td>
+						<td>Preferís que nada salga de tu equipo y tenés una GPU decente.</td>
+					</tr>
+				</tbody>
+			</table>
+			<p>
+				Después de elegir, el lanzador descarga los modelos necesarios (puede tardar
+				varios minutos), levanta el backend y abre el juego automáticamente.
+			</p>
+			<div class="card">
+				<p>
+					<strong>Guardar la elección:</strong> si respondés “no” a
+					<i>“¿Volver a preguntar la próxima vez?”</i>, el lanzador no vuelve a mostrar el
+					menú. Para recuperarlo, borrá el archivo de configuración o poné
+					<code>RAGAME_ASK=1</code>:
+				</p>
+				<p>
+					Linux: <code>~/.config/raggame/config.env</code> ·
+					Windows: <code>%APPDATA%\raggame\config.env</code>
+				</p>
+			</div>
+		</section>
+
+		<section id="jugar">
+			<h2>Cómo se juega</h2>
+			<ul class="reqs">
+				<li><strong>W A S D</strong> para moverte, <strong>ratón</strong> para mirar.</li>
+				<li><strong>E</strong> para interactuar con objetos y hablar con los NPCs.</li>
+				<li>Escribí tus preguntas en el chat: cada personaje responde según lo que sabe.</li>
+				<li>La <strong>Libreta</strong> guarda las pistas; el botón <strong>Pistas</strong> te
+					orienta (según la dificultad).</li>
+				<li>Cuando tengas pruebas suficientes, usá <strong>Acusar</strong> para señalar al
+					culpable.</li>
+			</ul>
+		</section>
+
+		<section id="problemas">
+			<h2>Problemas frecuentes</h2>
+
+			<details>
+				<summary>El juego dice que no puede conectarse</summary>
+				<div class="body">
+					<p>
+						El backend no está corriendo en <code>127.0.0.1:8000</code>. Cerrá el juego y
+						volvé a ejecutar el lanzador. En Linux revisá el log en
+						<code>~/.config/raggame/backend.log</code>.
+					</p>
+				</div>
+			</details>
+
+			<details>
+				<summary>“Ollama no está instalado”</summary>
+				<div class="body">
+					<p>
+						Instalalo desde <a href="https://ollama.com/download">ollama.com/download</a>.
+						El lanzador de Linux también intenta instalarlo solo. Después volvé a ejecutar el
+						juego.
+					</p>
+				</div>
+			</details>
+
+			<details>
+				<summary>La primera ejecución no baja los modelos</summary>
+				<div class="body">
+					<p>
+						Necesitás internet la primera vez. Si no tenés, descargá los modelos en otra
+						máquina con Ollama y copiá la carpeta de modelos, o usá
+						<code>OLLAMA_MODELS</code> para apuntar a ellos.
+					</p>
+				</div>
+			</details>
+
+			<details>
+				<summary>El modo API devuelve error 401 / 404</summary>
+				<div class="body">
+					<p>
+						La clave de OpenAI es inválida o venció, o tu cuenta no tiene acceso al modelo.
+						Borrá el archivo de configuración y volvé a ejecutar para ingresar otra clave.
+					</p>
+				</div>
+			</details>
+
+			<details>
+				<summary>Va muy lento</summary>
+				<div class="body">
+					<p>
+						El modo local corre el modelo en tu equipo. Probá el modo API (más liviano) o
+						usá una GPU. Los modelos se descargan una sola vez y quedan en caché.
+					</p>
+				</div>
+			</details>
+		</section>
+
+		<section id="desarrollo">
+			<h2>¿Sos desarrollador?</h2>
+			<p>
+				El proyecto es un monorepo: el cliente en <strong>Godot 4.7</strong>, el backend en
+				<strong>Python / FastAPI</strong> y el guion con el corpus de recuperación en
+				<code>story/</code>. Para correrlo desde el código fuente mirá
+				<a href="https://github.com/VCiamp4/raggame/blob/main/RUNNING.md">RUNNING.md</a> y
+				<a href="https://github.com/VCiamp4/raggame/blob/main/DISTRIBUTION.md">DISTRIBUTION.md</a>.
+			</p>
+		</section>
+
+		<footer>
+			<span>EL CRIMEN CASI PERFECTO — RAGame</span>
+			<span class="footer-links">
+				<a href="https://github.com/VCiamp4/raggame">Repositorio</a>
+				<a href="https://github.com/VCiamp4/raggame/releases/latest">Descargas</a>
+				<a href="https://github.com/VCiamp4/raggame/issues">Reportar un problema</a>
+			</span>
+		</footer>
+	</div>
+
+	<script>
+		document.querySelectorAll('.copy').forEach(function (button) {
+			button.addEventListener('click', function () {
+				var pre = button.parentElement.querySelector('pre');
+				if (!pre) return;
+				var text = pre.innerText.replace(/^\$\s?/gm, '');
+				navigator.clipboard.writeText(text).then(function () {
+					var original = button.textContent;
+					button.textContent = 'copiado';
+					button.classList.add('done');
+					setTimeout(function () {
+						button.textContent = original;
+						button.classList.remove('done');
+					}, 1400);
+				}).catch(function () {
+					button.textContent = 'error';
+				});
+			});
+		});
+	</script>
+</body>
+</html>
