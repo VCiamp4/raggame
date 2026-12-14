@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>EL CRIMEN CASI PERFECTO — Guía de instalación</title>
+	<meta name="description" content="Cómo instalar y jugar RAGame: un detective en primera persona con NPCs conversacionales. Guía para Linux y Windows.">
+	<meta property="og:title" content="EL CRIMEN CASI PERFECTO — Guía de instalación">
+	<meta property="og:description" content="Cómo instalar y jugar RAGame. Linux y Windows. Sin Python ni Godot.">
+	<meta property="og:type" content="website">
+	  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="wrap">
+		<header>
+			<p class="kicker">RAGame · Guía de instalación</p>
+			<h1>EL CRIMEN CASI PERFECTO</h1>
+			<p class="subtitle">
+				Detective en primera persona con estética PSX. Recorré la escena, interrogá a los
+				sospechosos en texto libre y descubrí quién mató a Doña Stevens.
+			</p>
+		</header>
+
+		<section id="descargas">
+			<h2>Descargar</h2>
+			<p>
+				La versión completa incluye el juego y el backend. <strong>No necesitás instalar
+				Python ni Godot</strong>: el lanzador se encarga de todo la primera vez.
+			</p>
+			<div class="downloads">
+				<a class="dl" href="https://github.com/VCiamp4/raggame/releases/latest/download/raggame-linux.tar.gz">
+					<span class="os">Linux <span class="arrow">↓</span></span>
+					<span class="file">raggame-linux.tar.gz · x86_64</span>
+				</a>
+				<a class="dl" href="https://github.com/VCiamp4/raggame/releases/latest/download/raggame-windows.zip">
+					<span class="os">Windows <span class="arrow">↓</span></span>
+					<span class="file">raggame-windows.zip · x86_64</span>
+				</a>
+			</div>
+			<p class="all-releases">
+				<strong>Nota:</strong> si algún enlace falla, mirá todas las versiones en
+				<a href="https://github.com/VCiamp4/raggame/releases/latest">GitHub Releases</a>.
+			</p>
+		</section>
+
+		<section id="requisitos">
+			<h2>Antes de empezar</h2>
+			<ul class="reqs">
+				<li><strong>Sistema:</strong> Linux o Windows de 64 bits.</li>
+				<li><strong>Espacio en disco:</strong> reservá varios GB para los modelos del LLM.</li>
+				<li><strong>Internet:</strong> necesaria la primera vez para descargar los modelos.</li>
+				<li><strong>Ollama:</strong> el lanzador lo instala si falta (también podés bajarlo de
+					<a href="https://ollama.com/download">ollama.com/download</a>).</li>
+				<li><strong>Placa de video:</strong> se recomienda una GPU, pero también corre en CPU
+					(más lento).</li>
+			</ul>
+		</section>
+
+		<section id="instalacion">
+			<h2>Instalación</h2>
+
+			<h3>Linux</h3>
+			<ol class="steps">
+				<li>Descargá <code>raggame-linux.tar.gz</code> y descomprimilo en una carpeta.</li>
+				<li>Dale permiso de ejecución al lanzador.</li>
+				<li>Ejecutalo desde una terminal.</li>
+			</ol>
+			<div class="code">
+				<button class="copy" type="button">copiar</button>
+				<pre><span class="prompt">$</span> tar -xzf raggame-linux.tar.gz -C raggame
+<span class="prompt">$</span> cd raggame
+<span class="prompt">$</span> chmod +x raggame.sh
+<span class="prompt">$</span> ./raggame.sh</pre>
+			</div>
+
+			<h3>Windows</h3>
+			<ol class="steps">
+				<li>Descargá <code>raggame-windows.zip</code> y extraelo.</li>
+				<li>Hacé doble clic en <code>raggame.bat</code>.</li>
+				<li>Si Windows SmartScreen avisa, elegí “Más información → Ejecutar de todos modos”.</li>
+			</ol>
+
+			<div class="card note">
+				<p>
+					<strong>Ojo:</strong> no muevas <code>raggame.sh</code> / <code>raggame.bat</code>
+					fuera de la carpeta. El lanzador espera encontrar <code>backend/</code> y
+					<code>game/</code> al lado.
+				</p>
+			</div>
+		</section>
+
+		<section id="primera-vez">
+			<h2>La primera vez</h2>
+			<p>
+				Al abrir el juego, el lanzador te va a preguntar cómo querés ejecutar el modelo.
+				Elegí una opción:
+			</p>
+			<table>
+				<thead>
+					<tr>
+						<th>Opción</th>
+						<th>Qué usa</th>
+						<th>Ideal si…</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><code>1</code> API key (OpenAI)</td>
+						<td>Chat en la nube; embeddings locales con Ollama</td>
+						<td>Tenés una clave de OpenAI y querés respuestas rápidas sin GPU.</td>
+					</tr>
+					<tr>
+						<td><code>2</code> Local (Ollama)</td>
+						<td>Todo en tu máquina (<code>gemma4:e4b</code>)</td>
+						<td>Preferís que nada salga de tu equipo y tenés una GPU decente.</td>
+					</tr>
+				</tbody>
+			</table>
+			<p>
+				Después de elegir, el lanzador descarga los modelos necesarios (puede tardar
+				varios minutos), levanta el backend y abre el juego automáticamente.
+			</p>
+			<div class="card">
+				<p>
+					<strong>Guardar la elección:</strong> si respondés “no” a
+					<i>“¿Volver a preguntar la próxima vez?”</i>, el lanzador no vuelve a mostrar el
+					menú. Para recuperarlo, borrá el archivo de configuración o poné
+					<code>RAGAME_ASK=1</code>:
+				</p>
+				<p>
+					Linux: <code>~/.config/raggame/config.env</code> ·
+					Windows: <code>%APPDATA%\raggame\config.env</code>
+				</p>
+			</div>
+		</section>
+
+		<section id="jugar">
+			<h2>Cómo se juega</h2>
+			<ul class="reqs">
+				<li><strong>W A S D</strong> para moverte, <strong>ratón</strong> para mirar.</li>
+				<li><strong>E</strong> para interactuar con objetos y hablar con los NPCs.</li>
+				<li>Escribí tus preguntas en el chat: cada personaje responde según lo que sabe.</li>
+				<li>La <strong>Libreta</strong> guarda las pistas; el botón <strong>Pistas</strong> te
+					orienta (según la dificultad).</li>
+				<li>Cuando tengas pruebas suficientes, usá <strong>Acusar</strong> para señalar al
+					culpable.</li>
+			</ul>
+		</section>
+
+		<section id="problemas">
+			<h2>Problemas frecuentes</h2>
+
+			<details>
+				<summary>El juego dice que no puede conectarse</summary>
+				<div class="body">
+					<p>
+						El backend no está corriendo en <code>127.0.0.1:8000</code>. Cerrá el juego y
+						volvé a ejecutar el lanzador. En Linux revisá el log en
+						<code>~/.config/raggame/backend.log</code>.
+					</p>
+				</div>
+			</details>
+
+			<details>
+				<summary>“Ollama no está instalado”</summary>
+				<div class="body">
+					<p>
+						Instalalo desde <a href="https://ollama.com/download">ollama.com/download</a>.
+						El lanzador de Linux también intenta instalarlo solo. Después volvé a ejecutar el
+						juego.
+					</p>
+				</div>
+			</details>
+
+			<details>
+				<summary>La primera ejecución no baja los modelos</summary>
+				<div class="body">
+					<p>
+						Necesitás internet la primera vez. Si no tenés, descargá los modelos en otra
+						máquina con Ollama y copiá la carpeta de modelos, o usá
+						<code>OLLAMA_MODELS</code> para apuntar a ellos.
+					</p>
+				</div>
+			</details>
+
+			<details>
+				<summary>El modo API devuelve error 401 / 404</summary>
+				<div class="body">
+					<p>
+						La clave de OpenAI es inválida o venció, o tu cuenta no tiene acceso al modelo.
+						Borrá el archivo de configuración y volvé a ejecutar para ingresar otra clave.
+					</p>
+				</div>
+			</details>
+
+			<details>
+				<summary>Va muy lento</summary>
+				<div class="body">
+					<p>
+						El modo local corre el modelo en tu equipo. Probá el modo API (más liviano) o
+						usá una GPU. Los modelos se descargan una sola vez y quedan en caché.
+					</p>
+				</div>
+			</details>
+		</section>
+
+		<section id="desarrollo">
+			<h2>¿Sos desarrollador?</h2>
+			<p>
+				El proyecto es un monorepo: el cliente en <strong>Godot 4.7</strong>, el backend en
+				<strong>Python / FastAPI</strong> y el guion con el corpus de recuperación en
+				<code>story/</code>. Para correrlo desde el código fuente mirá
+				<a href="https://github.com/VCiamp4/raggame/blob/main/RUNNING.md">RUNNING.md</a> y
+				<a href="https://github.com/VCiamp4/raggame/blob/main/DISTRIBUTION.md">DISTRIBUTION.md</a>.
+			</p>
+		</section>
+
+		<footer>
+			<span>EL CRIMEN CASI PERFECTO — RAGame</span>
+			<span class="footer-links">
+				<a href="https://github.com/VCiamp4/raggame">Repositorio</a>
+				<a href="https://github.com/VCiamp4/raggame/releases/latest">Descargas</a>
+				<a href="https://github.com/VCiamp4/raggame/issues">Reportar un problema</a>
+			</span>
+		</footer>
+	</div>
+
+	<script>
+		document.querySelectorAll('.copy').forEach(function (button) {
+			button.addEventListener('click', function () {
+				var pre = button.parentElement.querySelector('pre');
+				if (!pre) return;
+				var text = pre.innerText.replace(/^\$\s?/gm, '');
+				navigator.clipboard.writeText(text).then(function () {
+					var original = button.textContent;
+					button.textContent = 'copiado';
+					button.classList.add('done');
+					setTimeout(function () {
+						button.textContent = original;
+						button.classList.remove('done');
+					}, 1400);
+				}).catch(function () {
+					button.textContent = 'error';
+				});
+			});
+		});
+	</script>
+</body>
+</html>
