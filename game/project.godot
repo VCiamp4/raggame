@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Global="*res://scenes/global.gd"
 InputManager="*res://scripts/systems/input_manager.gd"
 NotificationManager="*res://ui/notification_manager.gd"
+PauseMenu="*res://ui/pause_menu.gd"
 
 [filesystem]
 
