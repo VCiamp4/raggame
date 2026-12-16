@@ -19,10 +19,8 @@ Se consideran assets propios:
 El caso es una adaptación de **"Un crimen casi perfecto"** de **Roberto Arlt**
 (1900–1942). La obra original está en dominio público en Argentina desde 2013
 (70 años desde el fallecimiento del autor); se reconoce la autoría de Roberto
-Arlt en la adaptación. El PDF incluido en
-`game/assets/crimen-casi-perfecto-scripts/` puede corresponder a una edición o
-escaneo con derechos propios: se recomienda reemplazarlo por un enlace a la
-fuente original.
+Arlt en la adaptación. El PDF incluido en: 
+https://librosycasas.cultura.gob.ar/wp-content/uploads/2015/11/BS.-Un-crimen-casi-perfcto.-Arlt-.pdf
 
 ## Assets de terceros
 
