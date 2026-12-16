@@ -1,0 +1,306 @@
+================================================================================
+ GUÍA COMPLETA: PUBLICAR LA PÁGINA DE INSTALACIÓN EN GITHUB PAGES
+ Proyecto: EL CRIMEN CASI PERFECTO (RAGame)
+ Repositorio: https://github.com/VCiamp4/raggame
+================================================================================
+
+Esta guía explica, paso a paso, cómo publicar la página de instalación
+(la carpeta `docs/` con `index.html` y `style.css`) usando GitHub como servidor.
+No hace falta contratar hosting ni instalar nada en el servidor: GitHub Pages
+sirve los archivos estáticos de forma gratuita.
+
+Resultado final:
+  https://vciamp4.github.io/raggame/
+
+
+--------------------------------------------------------------------------------
+0. CÓMO FUNCIONA (LEER ANTES DE EMPEZAR)
+--------------------------------------------------------------------------------
+
+GitHub Pages puede publicar un sitio estático de dos maneras:
+
+  A) Desde una rama y una carpeta del repositorio (lo más simple):
+       rama: main   /   carpeta: /docs
+
+  B) Desde una rama dedicada llamada `gh-pages` (archivos en la raíz).
+
+Recomendación: usar la opción A, porque la página ya vive en `docs/` y se
+actualiza sola con cada push a `main`.
+
+Importante:
+  - GitHub Pages solo sirve HTML, CSS y JavaScript estáticos.
+  - No puede ejecutar el backend de Python ni Ollama. Esta página es ÚNICAMENTE
+    la guía de instalación y los enlaces de descarga; el juego se descarga y se
+    ejecuta en la computadora del jugador.
+  - Las descargas se alojan en GitHub Releases (archivos .tar.gz / .zip), no en
+    GitHub Pages.
+  - Para repositorios públicos, Pages es gratis. Si el repo es privado,
+    necesitás un plan de pago (GitHub Pro/Team o superior).
+
+Estado actual del repositorio:
+  - Los archivos `docs/index.html` y `docs/style.css` existen en la rama
+    `demo-online-tutorial`, todavía NO en `main`.
+  - La rama `main` es la rama por defecto del repositorio.
+  - Por lo tanto, primero hay que llevar `docs/` a `main`.
+
+
+--------------------------------------------------------------------------------
+1. LLEVAR LOS ARCHIVOS A LA RAMA `main`
+--------------------------------------------------------------------------------
+
+Opción 1.1 — Desde la web de GitHub (recomendada, usando Pull Request):
+
+  1. Entrá a https://github.com/VCiamp4/raggame
+  2. Si aparece el botón "Compare & pull request" para la rama
+     `demo-online-tutorial`, hacé clic.
+     Si no aparece: andá a la pestaña "Pull requests" -> "New pull request",
+     elegí:
+        base: main
+        compare: demo-online-tutorial
+  3. Revisá que aparezcan los archivos `docs/index.html`, `docs/style.css`
+     (y el `README.md` actualizado).
+  4. Hacé clic en "Create pull request", escribí un título (por ejemplo:
+     "Agrego página de instalación en docs/") y luego "Merge pull request".
+  5. Confirmá con "Confirm merge".
+
+Opción 1.2 — Desde la terminal (si tenés el repo clonado):
+
+  cd /ruta/al/raggame
+  git checkout main
+  git pull origin main
+  git merge demo-online-tutorial
+  git push origin main
+
+Verificá que en `main` existan los archivos:
+
+  git checkout main
+  ls docs
+  # debe mostrar: index.html  style.css
+
+NOTA: Si ya estabas en `main` y el merge lo hiciste por la web, hacé
+`git pull origin main` antes de seguir.
+
+
+--------------------------------------------------------------------------------
+2. ACTIVAR GITHUB PAGES (RAMA main / CARPETA /docs)
+--------------------------------------------------------------------------------
+
+  1. Entrá al repositorio en GitHub:
+       https://github.com/VCiamp4/raggame
+  2. Hacé clic en la pestaña "Settings" (Configuración), arriba a la derecha.
+  3. En la barra lateral izquierda, buscá y hacé clic en "Pages".
+  4. En la sección "Build and deployment":
+       - "Source": elegí "Deploy from a branch".
+       - "Branch": en el primer menú desplegable elegí "main".
+       - En el segundo menú desplegable (carpeta) elegí "/docs".
+       - Hacé clic en "Save" (Guardar).
+  5. GitHub empieza a construir el sitio. Puede tardar entre 30 segundos y
+     2 minutos.
+  6. Volvé a la sección "Settings -> Pages": arriba va a aparecer el cartel
+     "Your site is live at https://vciamp4.github.io/raggame/".
+  7. Hacé clic en "Visit site" o abrí la URL en el navegador.
+
+También podés seguir el progreso del deploy:
+  Pestaña "Actions" -> workflow "pages build and deployment".
+  Cuando figura en verde, el sitio está publicado.
+
+
+--------------------------------------------------------------------------------
+3. ALTERNATIVA: PUBLICAR DESDE UNA RAMA `gh-pages`
+--------------------------------------------------------------------------------
+
+Solo usá esto si NO querés publicar desde `main /docs`. Por ejemplo, si querés
+mantener la página separada del código.
+
+Requisito: los archivos ya están en `docs/` dentro de `main`.
+
+Pasos (desde la raíz del repo, con el árbol de trabajo limpio):
+
+  # 1. Guardar una copia de la página
+  rm -rf /tmp/raggame-pages
+  mkdir -p /tmp/raggame-pages
+  cp -r docs/. /tmp/raggame-pages/
+
+  # 2. Crear la rama huérfana gh-pages (sin historial)
+  git checkout --orphan gh-pages
+  git rm -rf .
+
+  # 3. Copiar la página a la raíz de esa rama
+  cp /tmp/raggame-pages/index.html .
+  cp /tmp/raggame-pages/style.css .
+
+  # 4. Commit y push
+  git add index.html style.css
+  git commit -m "docs: publish installation page"
+  git push origin gh-pages
+
+  # 5. Volver a tu rama de trabajo
+  git checkout main
+
+Luego, en GitHub:
+  Settings -> Pages -> Source: "Deploy from a branch"
+  Branch: `gh-pages`   Carpeta: `/ (root)`   -> Save
+
+La URL sigue siendo https://vciamp4.github.io/raggame/
+
+CUIDADO: `git checkout --orphan gh-pages` deja vacía la carpeta de trabajo en
+esa rama; por eso se copia primero la página a /tmp y se vuelve a `main` al
+final. No hagas esto con cambios sin commitear.
+
+NOTA: si `git subtree` está disponible, otra forma equivalente es:
+  git subtree push --prefix docs origin gh-pages
+pero requiere que la rama gh-pages no exista o que el push sea fast-forward;
+el método de arriba es más predecible.
+
+
+--------------------------------------------------------------------------------
+4. SUBIR LAS DESCARGAS A GITHUB RELEASES
+--------------------------------------------------------------------------------
+
+La página de instalación tiene estos enlaces:
+
+  https://github.com/VCiamp4/raggame/releases/latest/download/raggame-linux.tar.gz
+  https://github.com/VCiamp4/raggame/releases/latest/download/raggame-windows.zip
+
+Para que funcionen, los archivos deben estar subidos como assets de un Release
+publicado (no como archivos del repositorio). `/releases/latest/download/<nombre>`
+descarga el asset con ese nombre exacto del último release publicado.
+
+4.1 Crear el Release (web de GitHub):
+
+  1. Entrá a https://github.com/VCiamp4/raggame/releases
+  2. Hacé clic en "Draft a new release".
+  3. En "Choose a tag", escribí por ejemplo `v1.0.0` y elegí "Create new tag
+     on publish" (o seleccioná un tag existente).
+  4. Título del release: por ejemplo `v1.0.0 — Primera versión`.
+  5. Dejá el release como "Latest" (no marques "prerelease").
+  6. En "Attach binaries", arrastrá o seleccioná los archivos:
+       - raggame-linux.tar.gz
+       - raggame-windows.zip
+     IMPORTANTE: los nombres deben coincidir EXACTAMENTE (minúsculas, guiones,
+     sin espacios) con los enlaces de `docs/index.html`.
+  7. Hacé clic en "Publish release".
+
+4.2 Cómo obtener cada archivo:
+
+  Linux:
+    El paquete se arma con:
+      OLLAMA_URL=http://localhost:11434 bash packaging/build_all.sh
+      tar -czf raggame-linux.tar.gz -C dist/linux .
+    El archivo `raggame-linux.tar.gz` ya existe en la raíz del repo local
+    (pero está gitignoreado: no se sube con git, se sube como asset del Release).
+    Antes de archivarlo, verificá que `dist/linux` incluya:
+      dist/linux/raggame.sh
+      dist/linux/backend/raggame-backend
+      dist/linux/game/ragame.x86_64
+    Ver DISTRIBUTION.md.
+
+  Windows:
+    El paquete se arma con:
+      zip -r raggame-windows.zip dist/windows
+    PERO el backend congelado (`raggame-backend.exe`) solo se puede compilar
+    EN WINDOWS con PyInstaller (ver DISTRIBUTION.md, sección
+    "Building the Windows package"). En Linux solo se genera el juego
+    (`ragame.exe`) y el lanzador (`raggame.bat`).
+    Pasos en una máquina Windows, desde la raíz del repo:
+      py -3 -m venv .build-venv
+      .\.build-venv\Scripts\pip install -r packaging\requirements-build.txt
+      .\.build-venv\Scripts\python backend\scripts\build_embeddings.py
+      .\.build-venv\Scripts\pyinstaller --clean --noconfirm packaging\raggame-backend.spec
+      copy dist\raggame-backend.exe dist\windows\backend\
+      (luego comprimir dist\windows en raggame-windows.zip)
+    Subí `raggame-windows.zip` al mismo Release.
+    Hasta que exista, el botón de Windows dará 404 (la página tiene un enlace de
+    respaldo a la lista de Releases).
+
+4.3 Verificar:
+
+  Abrí en el navegador (o en una ventana de incógnito):
+    https://github.com/VCiamp4/raggame/releases/latest/download/raggame-linux.tar.gz
+  Debe empezar a descargar el archivo. Si da 404, revisá que el nombre del
+  asset sea idéntico y que el release esté publicado como "Latest".
+
+
+--------------------------------------------------------------------------------
+5. ACTUALIZAR LA PÁGINA EN EL FUTURO
+--------------------------------------------------------------------------------
+
+Con Pages configurado desde `main /docs`, cada vez que hagas push a `main`
+tocando `docs/index.html` o `docs/style.css`, GitHub vuelve a publicar el sitio
+automáticamente (aprox. 1 minuto).
+
+  # Editar archivos...
+  git add docs/index.html docs/style.css
+  git commit -m "docs: actualizo guía de instalación"
+  git push origin main
+
+Revisá el estado en la pestaña "Actions" -> "pages build and deployment".
+Para ver los cambios en el navegador, recargá con Ctrl+Shift+R (evita caché).
+
+
+--------------------------------------------------------------------------------
+6. PROBLEMAS FRECUENTES
+--------------------------------------------------------------------------------
+
+- La URL da 404:
+    * Revisá en Settings -> Pages que esté seleccionado:
+        Branch: main   Carpeta: /docs
+    * Confirmá que existe `docs/index.html` EN LA RAMA main
+      (git ls-tree main docs/  ->  debe listar index.html).
+    * Esperá a que termine el workflow de Pages.
+    * Si el repo es privado, Pages requiere plan pago.
+    * La URL es con el nombre de usuario en minúsculas:
+        https://vciamp4.github.io/raggame/
+      (no /RAGame/ ni el nombre con mayúsculas).
+
+- Se ve el HTML sin estilos:
+    * Verificá que `docs/style.css` exista y que `index.html` lo enlace como
+      `<link rel="stylesheet" href="style.css">` (ruta relativa).
+    * Ambos archivos deben estar en la misma carpeta.
+
+- Los cambios no aparecen:
+    * Mirá que el último build en Actions haya terminado en verde.
+    * Recargá con Ctrl+Shift+R o probá en incógnito.
+
+- Un archivo que empieza con "_" no se publica:
+    * GitHub Pages procesa el sitio con Jekyll. Si eso molesta, agregá un
+      archivo vacío llamado `.nojekyll` dentro de `docs/` y hacé push.
+      (La página actual no lo necesita.)
+
+- El botón de descarga da 404:
+    * El nombre del asset del Release no coincide, el release no está
+      publicado como "Latest", o todavía no se subió el archivo.
+    * Recordá que `/releases/latest/download/...` solo usa el último release
+      no-prerelease.
+
+- Quiero ver el log del build:
+    * Pestaña "Actions" -> último run de "pages build and deployment".
+
+
+--------------------------------------------------------------------------------
+7. OPCIONAL: DOMINIO PROPIO
+--------------------------------------------------------------------------------
+
+Si tenés un dominio (por ejemplo raggame.com), en Settings -> Pages ->
+"Custom domain" podés escribir el dominio y guardar. Después hay que configurar
+en el DNS un registro CNAME (subdominios) o A/ALIAS apuntando a GitHub Pages,
+y marcar "Enforce HTTPS" cuando el certificado esté listo.
+
+
+--------------------------------------------------------------------------------
+8. CHECKLIST RÁPIDA
+--------------------------------------------------------------------------------
+
+  [ ] docs/index.html y docs/style.css están en la rama main
+  [ ] Settings -> Pages -> Deploy from a branch -> main /docs -> Save
+  [ ] El sitio abre en https://vciamp4.github.io/raggame/
+  [ ] Existe un Release publicado como Latest
+  [ ] El Release tiene el asset raggame-linux.tar.gz (nombre exacto)
+  [ ] El Release tiene el asset raggame-windows.zip (nombre exacto)
+  [ ] Los botones de descarga de la página funcionan
+
+Referencias:
+  - Guía de build/entrega: DISTRIBUTION.md
+  - Ejecución local: RUNNING.md
+  - Página: docs/index.html y docs/style.css
+================================================================================

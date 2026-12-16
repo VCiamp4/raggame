@@ -201,6 +201,19 @@ versionan.
 
 ---
 
+## Licencia
+
+- **Código:** MIT (ver [`LICENSE`](LICENSE)).
+- **Assets y contenido propios:** CC BY 4.0 (ver [`ASSETS_LICENSE.md`](ASSETS_LICENSE.md)).
+- **Assets de terceros:** conservan su licencia original; algunos packs
+  descargados solo permiten usarlos dentro del juego y **no** su redistribución
+  como archivos. Ver [`THIRD_PARTY_ASSETS.md`](THIRD_PARTY_ASSETS.md) para el
+  detalle y las rutas que no deben estar en el repositorio público.
+- La obra original es *"Un crimen casi perfecto"* de Roberto Arlt, en dominio
+  público.
+
+---
+
 ## Limitaciones conocidas
 
 - Estado del backend solo en memoria (sin base de datos ni persistencia).

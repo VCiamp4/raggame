@@ -33,3 +33,30 @@ build/
 game/build/
 .build-venv/
 /*.tar.gz
+
+# Third-party assets that cannot be redistributed in the public repo.
+# Keep them locally (or in game/assets/_local/) for exports only.
+# See THIRD_PARTY_ASSETS.md.
+game/assets/_local/
+game/assets/demo_office_psx_asset_pack_by_alex/
+game/assets/retro_nature_pack/
+game/assets/PSX modular house interior pack/
+game/assets/PSX Computer asset pack/
+game/assets/OFFICE/
+game/assets/Characters_psx/
+game/assets/elevator (2)/
+game/assets/elevator (2).zip
+game/assets/Elevator/
+game/assets/Chair/
+game/assets/Chandelier/
+game/assets/Couch/
+game/assets/Couch Small/
+game/assets/Crime Scene %F0%9F%9A%94/
+game/assets/drink/
+game/assets/Flower Pot/
+game/assets/old tv/
+game/assets/Rug/
+game/assets/Sofa/
+game/assets/Table/
+game/assets/Window2 white 1731/
+assets/characters/

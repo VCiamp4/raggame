@@ -174,9 +174,10 @@ OLLAMA_URL=http://localhost:11434 bash packaging/build_backend.sh
 
 ## Troubleshooting
 
-- **“Ollama no esta instalado”.** Install it from
-  https://ollama.com/download (the Linux launcher also tries the official
-  install script automatically).
+- **“Ollama no esta instalado”.** Both launchers try to install Ollama
+  automatically (Linux via the official install script, Windows via
+  `OllamaSetup.exe`). If that fails, install it from
+  https://ollama.com/download and run the launcher again.
 - **Player has no internet on first run.** Models cannot be downloaded; pre-pull
   them into the player's Ollama, or ship an `ollama_models/` folder and set
   `OLLAMA_MODELS` to it.
