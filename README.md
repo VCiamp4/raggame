@@ -93,6 +93,12 @@ la introducción.
 
 Requisitos: **Python 3.12**, **Godot 4.7** y **Ollama** (local o vía Docker).
 
+> **Assets de terceros:** el repositorio no versiona los packs de terceros que
+> no permiten redistribución. Un clone limpio abre el proyecto y el menú, pero
+> las escenas del juego necesitan copiar esos assets en `game/assets/` (los
+> releases jugables ya los incluyen). Ver [`ASSETS_SETUP.md`](ASSETS_SETUP.md)
+> y ejecutar `./check_assets.sh` para ver qué falta.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate

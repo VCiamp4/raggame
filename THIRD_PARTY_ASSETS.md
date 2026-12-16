@@ -24,12 +24,12 @@ asset conserva su licencia original.
 | `game/audio/438135__craigsmith__g16-11-police-teletype-and-ambience.wav` | craigsmith, Freesound #438135 | Verificar en Freesound (CC0/CC-BY) | Verificar y acreditar si corresponde |
 | GLBs de Google Poly: `* by Poly by Google - *.glb`, `Cork Board by Jarlan Perez - *.glb`, `Wall Corkboard by CreativeTrio - *.glb`, `Windows by Francis Chen - *.glb`, `Office Printer _ Copier by Bruno Oliveira - *.glb` | Google Poly / Poly Pizza | CC-BY 3.0 (atribución) | Sí con atribución; verificar cada archivo |
 | `Debris Papers by Quaternius - MujITy1NRR.glb` | Quaternius | CC0 | Sí |
-| `game/assets/demo_office_psx_asset_pack_by_alex/**` | Alex / Apfelgarten (`itch.io @Apfelgarten`) | Uso permitido, sin redistribución (según el autor) | **No** |
-| `game/assets/retro_nature_pack/**` | Elegant Crow (`READ ME.txt`) | Uso permitido, sin redistribución (verificar) | **No** hasta verificar |
-| `game/assets/PSX modular house interior pack/**` | Autor del pack (ver README original) | Uso permitido, sin redistribución | **No** |
-| `game/assets/PSX Computer asset pack/**` | Autor del pack + piezas Poly/Quaternius | Mixta; uso permitido sin redistribución para el pack | **No** |
-| `game/assets/OFFICE/**` | Pack descargado (ver README original) | Uso permitido, sin redistribución | **No** |
-| `game/assets/Characters_psx/**` y `assets/characters/**` | Pack PSX Characters | Uso permitido, sin redistribución | **No** |
+| `game/assets/demo_office_psx_asset_pack_by_alex/**` | ALEX / Apfelgarten — https://apfelgarten.itch.io/office-psx-asset-pack | CC0 1.0 | Sí (quedó fuera del repo por decisión; ver `ASSETS_SETUP.md`) |
+| `game/assets/retro_nature_pack/**` | Elegant Crow — https://elegantcrow.itch.io/retro-psx-nature-pack | CC0 1.0 | Sí (quedó fuera del repo por decisión; ver `ASSETS_SETUP.md`) |
+| `game/assets/PSX modular house interior pack/**` | DissonantVoid — https://dissonantvoid.itch.io/psx-retro-interior-pack | Uso permitido, sin redistribución | **No** |
+| `game/assets/PSX Computer asset pack/**` | duende — https://realduende.itch.io/psx-computer-pack (+ piezas Poly/Quaternius) | Verificar en la página; mixta | **No** |
+| `game/assets/OFFICE/**` | Presuntamente valsekamerplant — https://valsekamerplant.itch.io/psx-style-opulent-office | CC0 1.0 (verificar coincidencia) | Sí (quedó fuera del repo por decisión; ver `ASSETS_SETUP.md`) |
+| `game/assets/Characters_psx/**` y `assets/characters/**` | Elbolilloduro — https://elbolilloduro.itch.io/characters-psx | Uso permitido, sin redistribución | **No** |
 | `game/assets/elevator (2)/**`, `elevator (2).zip`, `Elevator/**` | Packs descargados | Uso permitido, sin redistribución | **No** |
 | `game/assets/Chair/**`, `Chandelier/**`, `Couch/**`, `Couch Small/**`, `Crime Scene 🚔/**`, `drink/**`, `Flower Pot/**`, `old tv/**`, `Rug/**`, `Sofa/**`, `Table/**`, `Window2 white 1731/**` | Packs/modelos descargados | Uso permitido, sin redistribución | **No** |
 | `game/assets/crimen-casi-perfecto-scripts/BS.-Un-crimen-casi-perfcto.-Arlt-.pdf` | Roberto Arlt (obra en dominio público; edición/escaneo a verificar) | Dominio público (obra) | Reemplazar por enlace o verificar edición |
