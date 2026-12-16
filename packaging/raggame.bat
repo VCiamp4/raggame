@@ -65,21 +65,57 @@ if "%SHOULD_ASK%"=="1" (
 REM Carga la configuracion (eol=# ignora comentarios).
 for /f "usebackq eol=# tokens=1,* delims==" %%A in ("%CONFIG_FILE%") do set "%%A=%%B"
 
-where ollama >nul 2>nul
-if errorlevel 1 (
+REM Localizar Ollama: en el PATH o en las rutas por defecto del instalador.
+set "OLLAMA_EXE="
+for /f "delims=" %%I in ('where ollama 2^>nul') do if not defined OLLAMA_EXE set "OLLAMA_EXE=%%I"
+if not defined OLLAMA_EXE if exist "%LOCALAPPDATA%\Programs\Ollama\ollama.exe" set "OLLAMA_EXE=%LOCALAPPDATA%\Programs\Ollama\ollama.exe"
+if not defined OLLAMA_EXE if exist "%ProgramFiles%\Ollama\ollama.exe" set "OLLAMA_EXE=%ProgramFiles%\Ollama\ollama.exe"
+if not defined OLLAMA_EXE if exist "%ProgramFiles(x86)%\Ollama\ollama.exe" set "OLLAMA_EXE=%ProgramFiles(x86)%\Ollama\ollama.exe"
+
+if not defined OLLAMA_EXE (
 	echo.
-	echo Ollama no esta instalado.
-	echo Descargalo de https://ollama.com/download e intenta de nuevo.
+	echo Ollama no esta instalado; descargando el instalador oficial ...
+	set "OLLAMA_SETUP=%TEMP%\OllamaSetup.exe"
+	curl -fL --retry 3 -o "!OLLAMA_SETUP!" https://ollama.com/download/OllamaSetup.exe
+	if errorlevel 1 (
+		powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri 'https://ollama.com/download/OllamaSetup.exe' -OutFile '!OLLAMA_SETUP!'"
+	)
+	if not exist "!OLLAMA_SETUP!" (
+		echo ERROR: no se pudo descargar Ollama automaticamente.
+		echo Instalalo desde https://ollama.com/download e intenta de nuevo.
+		pause
+		exit /b 1
+	)
+	echo Instalando Ollama ...
+	start /wait "" "!OLLAMA_SETUP!" /VERYSILENT /NORESTART
+	if exist "%LOCALAPPDATA%\Programs\Ollama\ollama.exe" set "OLLAMA_EXE=%LOCALAPPDATA%\Programs\Ollama\ollama.exe"
+	if not defined OLLAMA_EXE if exist "%ProgramFiles%\Ollama\ollama.exe" set "OLLAMA_EXE=%ProgramFiles%\Ollama\ollama.exe"
+	if not defined OLLAMA_EXE if exist "!ProgramFiles(x86)!\Ollama\ollama.exe" set "OLLAMA_EXE=!ProgramFiles(x86)!\Ollama\ollama.exe"
+	if not defined OLLAMA_EXE (
+		echo ERROR: Ollama se instalo pero no se encontro ollama.exe.
+		echo Instalalo desde https://ollama.com/download e intenta de nuevo.
+		pause
+		exit /b 1
+	)
+)
+
+curl -sf http://localhost:11434/api/tags >nul 2>nul
+if not errorlevel 1 goto ollamaup
+echo Iniciando Ollama ...
+start "ollama" /min "%OLLAMA_EXE%" serve
+set /a OTRIES=0
+:ollamawait
+curl -sf http://localhost:11434/api/tags >nul 2>nul
+if not errorlevel 1 goto ollamaup
+set /a OTRIES+=1
+if !OTRIES! GEQ 60 (
+	echo ERROR: Ollama no respondio.
 	pause
 	exit /b 1
 )
-
-curl -s http://localhost:11434/api/tags >nul 2>nul
-if errorlevel 1 (
-	echo Iniciando Ollama ...
-	start "ollama" /min ollama serve
-	timeout /t 5 >nul
-)
+timeout /t 1 >nul
+goto ollamawait
+:ollamaup
 
 call :pull "%EMBEDDING_MODEL%"
 if "%CHAT_PROVIDER%"=="ollama" (
@@ -113,10 +149,10 @@ endlocal
 exit /b 0
 
 :pull
-ollama list | findstr /b /c:"%~1" >nul
+"%OLLAMA_EXE%" list | findstr /b /c:"%~1" >nul
 if errorlevel 1 (
 	echo Descargando %~1 ...
-	ollama pull %~1
+	"%OLLAMA_EXE%" pull %~1
 ) else (
 	echo %~1 ya instalado.
 )
